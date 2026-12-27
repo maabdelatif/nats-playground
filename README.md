@@ -77,6 +77,13 @@ docs. The other demos link there directly.
 
 The code is meant to be read: see [internal/demo](internal/demo).
 
+To write your own, start with [examples/client](examples/client/main.go), a small
+standalone client with its settings at the top:
+
+```sh
+go run ./examples/client        # needs a running natsplay server
+```
+
 ## Commands to play with
 
 ```sh
