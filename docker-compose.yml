@@ -1,0 +1,19 @@
+# Alternative to `natsplay server`: the official NATS image with the same config.
+services:
+  nats:
+    image: nats:2.15.4-alpine
+    command: ["-c", "/etc/nats/playground.conf"]
+    environment:
+      NATS_BIND: 0.0.0.0
+      NATS_STORE: /data
+    volumes:
+      - ./internal/playground/playground.conf:/etc/nats/playground.conf:ro
+      - nats-data:/data
+    ports: # localhost only: the playground passwords are public
+      - "127.0.0.1:4222:4222"
+      - "127.0.0.1:8222:8222"
+      - "127.0.0.1:8088:8088"
+      - "127.0.0.1:1883:1883"
+
+volumes:
+  nats-data:
