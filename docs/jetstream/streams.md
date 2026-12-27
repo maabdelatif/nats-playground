@@ -24,6 +24,10 @@ natsplay stream get NOTES 1
 **Watch out:** a plain `nc.Publish` to the same subject is stored as well, but
 you never learn if it was not.
 
+**Official docs:**
+[Your first stream](https://docs.nats.io/learn/jetstream/your-first-stream),
+[Publishing](https://docs.nats.io/learn/jetstream/publishing)
+
 ## limits
 
 **Use it for** deciding what happens when a stream is full.
@@ -49,6 +53,9 @@ natsplay stream info SENSORS
 without limits grows until the disk or the account quota is full. Limits also
 remove messages that no consumer has read yet.
 
+**Official docs:**
+[Shaping the stream](https://docs.nats.io/learn/jetstream/shaping-the-stream)
+
 ## retention
 
 **Use it for** choosing whether a stream is a log or a queue.
@@ -69,6 +76,9 @@ natsplay stream add JOBS --subjects 'jobs.*' --retention workqueue
 **Watch out:** an interest stream drops messages published before the first
 consumer exists. Limits still apply to both queue types.
 
+**Official docs:**
+[Retention policies](https://docs.nats.io/learn/jetstream/retention-policies)
+
 ## directget
 
 **Use it for** lookups: "what is the latest value of X?"
@@ -84,6 +94,9 @@ an earlier point, and a mirror taking part of the load.
 **Watch out:** followers and mirrors may lag, so a read may not see your own
 last write. The Go client has no API for the batch forms, so the demo sends the
 request itself. One multi-last request returns at most 1024 subjects.
+
+**Official docs:**
+[Reading messages directly](https://docs.nats.io/learn/jetstream/get-direct)
 
 ## mirror
 
@@ -104,6 +117,10 @@ natsplay stream add NOTES_COPY --mirror NOTES
 **Watch out:** copying is asynchronous. A mirror is not a synchronous replica;
 that is what `Replicas` is for (see the `cluster` demo).
 
+**Official docs:**
+[Mirrors and sources](https://docs.nats.io/learn/jetstream/mirrors-and-sources),
+[Republish](https://docs.nats.io/learn/jetstream/subject-mapping#republish-to-live-subjects)
+
 ## ttl
 
 **Use it for** messages that lose their value at different times, such as login
@@ -120,6 +137,9 @@ natsplay pub codes.joe 1234 --js --ttl 5s
 ```
 
 **Watch out:** the smallest TTL is 1 second. `MaxAge` still applies.
+
+**Official docs:**
+[Per-message TTL](https://docs.nats.io/learn/jetstream/message-ttl)
 
 ## schedule
 
@@ -141,6 +161,14 @@ natsplay pub later.tea 'ready' --js --delay 5s
 **Watch out:** a subject holds one schedule. Publishing another to the same
 subject replaces it, so give each timer its own, such as `timer.<order id>`.
 
+**Official docs:**
+[Scheduled message headers](https://docs.nats.io/reference/jetstream/api/headers#scheduled-messages)
+
+**Source:**
+[ADR-51: message scheduler](https://github.com/nats-io/nats-architecture-and-design/blob/main/adr/ADR-51.md),
+[`parseMsgSchedule`](https://github.com/nats-io/nats-server/blob/v2.15.4/server/scheduler.go#L334),
+[parser test](https://github.com/nats-io/nats-server/blob/v2.15.4/server/jetstream_test.go#L25304)
+
 ## counter
 
 **Use it for** totals that many clients change at once.
@@ -152,6 +180,14 @@ server adds it up and returns the new total in the ack.
 
 **Watch out:** a counter stream accepts only increments. A retried increment
 counts twice unless it has a message id.
+
+**Official docs:**
+[Counter headers](https://docs.nats.io/reference/jetstream/api/headers#counter-operations),
+[Upgrade notes for 2.12](https://docs.nats.io/release-notes/upgrade-to-2.12#streams)
+
+**Source:**
+[ADR-49: distributed counters](https://github.com/nats-io/nats-architecture-and-design/blob/main/adr/ADR-49.md),
+[counter test](https://github.com/nats-io/nats-server/blob/v2.15.4/server/jetstream_test.go#L23296)
 
 ## batch
 
@@ -165,6 +201,9 @@ with a gap that is rejected as a whole.
 
 **Watch out:** a batch holds at most 1000 messages and is dropped if it goes
 quiet for too long. For volume, use `fastbatch`.
+
+**Official docs:**
+[Atomic batch publish](https://docs.nats.io/learn/jetstream/advanced-publishing#atomic-batch-publish)
 
 ## fastbatch
 
@@ -188,3 +227,7 @@ checked. On localhost, async is about as fast; fewer acks matter more with
 network latency and replicas. Needs server 2.14 or later. The Go client does
 not wrap the protocol, so `fastPublisher` in the code is a minimal version for
 reading, not for production.
+
+**Official docs:**
+[Fast-ingest batch publish](https://docs.nats.io/learn/jetstream/advanced-publishing#fast-ingest-batch-publish),
+[Choosing a mode](https://docs.nats.io/learn/jetstream/advanced-publishing#choosing-a-mode)

@@ -1,9 +1,9 @@
 # NATS JetStream playground
 
 One Go binary, `natsplay`, that contains a NATS server, a client CLI, and
-narrated demos. The focus is JetStream, the persistence layer of NATS: streams,
-consumers, and the patterns built from them. The rest of NATS is covered too.
-You only need Go.
+narrated demos. The focus is [JetStream](https://docs.nats.io/concepts/jetstream), the
+persistence layer of NATS: streams, consumers, and the patterns built from them.
+The rest of NATS is covered too. You only need Go.
 
 ## Quick start
 
@@ -50,11 +50,18 @@ order to start with:
 natsplay demo --embedded --pause stream   # step by step, no server needed
 ```
 
+For the full picture, see the official [NATS documentation](https://docs.nats.io/), its
+[JetStream concepts](https://docs.nats.io/concepts/jetstream) and the
+[JetStream deep dive](https://docs.nats.io/learn/jetstream/).
+
 ## Demos
 
 `natsplay demo` lists them, `natsplay demo kv acks` runs some, and
 `--pause` waits for Enter before each step. Each ✔ is a checked claim: a demo
 fails if NATS does not behave as described.
+
+The JetStream groups link to the guide, where every demo links to its official
+docs. The other demos link there directly.
 
 | Group | Demos |
 |---|---|
@@ -62,11 +69,11 @@ fails if NATS does not behave as described.
 | [JetStream: consumers](docs/jetstream/consumers.md) | `consumer` `acks` `replay` `priority` `push` |
 | [JetStream: patterns](docs/jetstream/patterns.md) | `workers` `dlq` `exactly-once` `eventsource` `partition` `orders` |
 | [JetStream: stores](docs/jetstream/stores.md) | `kv` `object` |
-| Core NATS | `pubsub` `wildcards` `queue` `request` `headers` `mapping` `resilience` |
-| Services | `service` |
-| Security | `permissions` `accounts` `nkey` `jwt` `callout` `tls` |
-| Topology & protocols | `cluster` `leafnode` `gateway` `websocket` `mqtt` |
-| Operations | `monitoring` `trace` |
+| Core NATS | [`pubsub`](https://docs.nats.io/learn/core-nats/publish-subscribe) [`wildcards`](https://docs.nats.io/learn/core-nats/subjects-and-wildcards) [`queue`](https://docs.nats.io/learn/core-nats/queue-groups) [`request`](https://docs.nats.io/learn/core-nats/request-reply) [`headers`](https://docs.nats.io/learn/core-nats/headers) [`mapping`](https://docs.nats.io/learn/core-nats/subject-mapping) [`resilience`](https://docs.nats.io/learn/resilient-clients/) |
+| Services | [`service`](https://docs.nats.io/learn/services/) |
+| Security | [`permissions`](https://docs.nats.io/learn/security/authorization) [`accounts`](https://docs.nats.io/learn/security/accounts-and-multitenancy) [`nkey`](https://docs.nats.io/learn/security/authentication-basics#other-ways-a-user-entry-can-authenticate) [`jwt`](https://docs.nats.io/learn/security/decentralized-auth) [`callout`](https://docs.nats.io/learn/security/auth-callout) [`tls`](https://docs.nats.io/learn/security/encryption) |
+| Topology & protocols | [`cluster`](https://docs.nats.io/learn/topologies/your-first-cluster) [`leafnode`](https://docs.nats.io/learn/topologies/leaf-nodes) [`gateway`](https://docs.nats.io/learn/topologies/super-clusters) [`websocket`](https://docs.nats.io/learn/websocket/) [`mqtt`](https://docs.nats.io/learn/mqtt/) |
+| Operations | [`monitoring`](https://docs.nats.io/learn/monitoring/monitoring-endpoints) [`trace`](https://docs.nats.io/learn/core-nats/debugging-delivery#trace-one-messages-path) |
 
 The code is meant to be read: see [internal/demo](internal/demo).
 

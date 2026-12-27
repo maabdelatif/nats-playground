@@ -34,6 +34,9 @@ natsplay pub jobs.a 'job {{n}}' --js --count 20
 **Watch out:** if `MaxAckPending` is lower than the number of workers, some stay
 idle. A short `AckWait` without `InProgress` runs slow jobs twice.
 
+**Official docs:**
+[Scaling a consumer](https://docs.nats.io/learn/jetstream/worker-pool)
+
 ## dlq
 
 **Problem:** one message always fails. Retrying forever wastes time; dropping it
@@ -62,6 +65,10 @@ reaches *every* consumer of the original subject. `Term` does not produce this
 advisory but a separate one (`MSG_TERMINATED`). Alert when the dead-letter
 stream is not empty, or nobody will look.
 
+**Official docs:**
+[Term: the poison message path](https://docs.nats.io/learn/jetstream/acknowledgment#term-the-poison-message-path),
+[Max deliver advisory](https://docs.nats.io/reference/jetstream/advisory/max-deliver)
+
 ## exactly-once
 
 **Problem:** networks fail between "done" and "I know that it is done", so
@@ -89,6 +96,10 @@ it with `partition`, or store all processed ids. The duplicate window is 2
 minutes by default. External effects such as emails need an idempotency key at
 the other end.
 
+**Official docs:**
+[Avoiding duplicate writes](https://docs.nats.io/learn/jetstream/publishing#avoiding-duplicate-writes),
+[Double ack](https://docs.nats.io/learn/jetstream/delivery-and-acknowledgment#double-ack-make-sure-the-ack-landed)
+
 ## eventsource
 
 **Problem:** you need the history of a thing, not just its current state, and
@@ -107,6 +118,15 @@ replay to 1 event.
 **Watch out:** a rollup deletes history. If you need it for auditing, publish
 snapshots to a separate subject and keep the events. Do not limit such a stream
 by age or size: it is the database.
+
+**Official docs:**
+[Expected state headers](https://docs.nats.io/reference/jetstream/api/headers#expected-state-headers),
+[Message rollup](https://docs.nats.io/reference/jetstream/api/headers#message-rollup)
+
+**Source:**
+[expected sequence check](https://github.com/nats-io/nats-server/blob/v2.15.4/server/stream.go#L6888),
+[`processJetStreamMsgWithRollup`](https://github.com/nats-io/nats-server/blob/v2.15.4/server/stream.go#L7635),
+[rollup test](https://github.com/nats-io/nats-server/blob/v2.15.4/server/jetstream_test.go#L17946)
 
 ## partition
 
@@ -130,6 +150,9 @@ each.
 first. Pick more partitions than you need today. One busy key cannot be split,
 and a failing message blocks its partition until it is acked, terminated, or
 given up.
+
+**Official docs:**
+[The transform language](https://docs.nats.io/learn/jetstream/subject-mapping#the-transform-language)
 
 ## orders
 
@@ -167,3 +190,7 @@ repeated safely.
 
 **Watch out:** jobs have no `MaxDeliver` here, so an unexpected permanent error
 would be retried forever. Add the `dlq` pattern for those.
+
+**Official docs:**
+[JetStream deep dive](https://docs.nats.io/learn/jetstream/),
+[Key-value store](https://docs.nats.io/learn/key-value/)

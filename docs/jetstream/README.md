@@ -3,6 +3,12 @@
 JetStream adds storage to NATS. A **stream** stores the messages published to
 its subjects. A **consumer** is a server-side cursor over a stream that tracks
 what was delivered and acknowledged. Everything else builds on those two.
+The official introduction is [JetStream](https://docs.nats.io/concepts/jetstream); the
+[JetStream deep dive](https://docs.nats.io/learn/jetstream/) goes step by step.
+Each demo in this guide links to its page in the official docs.
+Where those are thin, it also links to design documents (ADRs) and source code.
+Code links are pinned to the versions in [go.mod](../../go.mod) at the time of
+writing.
 
 ```
 publisher ──▶ subject ──▶ stream (stored, limited) ──▶ consumer (position, acks) ──▶ workers

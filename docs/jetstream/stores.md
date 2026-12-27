@@ -26,6 +26,12 @@ natsplay kv put config color blue
 not `Get` then `Put`, whenever the new value depends on the old one. A lock with
 a TTL can expire while its owner still works.
 
+**Official docs:**
+[Key-value store](https://docs.nats.io/learn/key-value/),
+[Compare-and-swap](https://docs.nats.io/learn/key-value/history-and-revisions#compare-and-swap-writing-without-locks),
+[Watching](https://docs.nats.io/learn/key-value/watching),
+[TTL and limits](https://docs.nats.io/learn/key-value/ttl-and-limits)
+
 ## object
 
 **Use it for** files that are larger than a message may be (1 MB by default).
@@ -43,3 +49,7 @@ natsplay object put files README.md
 
 **Watch out:** it is no replacement for S3: there is no partial update, and a
 bucket lives on the servers that hold its stream.
+
+**Official docs:**
+[Object store](https://docs.nats.io/learn/object-store/),
+[Metadata and links](https://docs.nats.io/learn/object-store/metadata-and-links)
